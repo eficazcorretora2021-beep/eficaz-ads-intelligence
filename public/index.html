@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eficaz Ads Intelligence</title>
+<meta name="description" content="Central inteligente de gestão de tráfego pago, multiempresas e multiportfólios Meta.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f62fe'/%3E%3Cpath d='M8 22l5-7 4 4 7-10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/aviso.js" defer></script>
+</head>
+<body>
+<header class="topo" id="topo" hidden>
+  <div class="marca">EFICAZ ADS INTELLIGENCE<small>Central inteligente de tráfego pago</small></div>
+  <select id="selEmpresa" aria-label="Selecionar empresa"></select>
+  <div class="esp"></div>
+  <span class="usuario" id="usuario"></span>
+  <button id="btnSair" type="button">Sair</button>
+</header>
+<div id="avisoGlobal" class="aviso-global" hidden></div>
+<div class="layout">
+  <nav class="menu" id="menu" hidden>
+    <div class="sec">Análise</div>
+    <a href="#/painel" data-r="painel">📊 Painel principal</a>
+    <a href="#/campanhas" data-r="campanhas">🎯 Análise de campanhas</a>
+    <a href="#/ia" data-r="ia">🤖 Gestor IA</a>
+    <a href="#/comparar" data-r="comparar">⚖️ Comparar empresas</a>
+    <a href="#/historico" data-r="historico">🕘 Histórico</a>
+    <a href="#/relatorio" data-r="relatorio">🧾 Relatórios</a>
+    <a href="/guia.html">📘 Guia das métricas</a>
+    <a href="/concorrentes.html">🔎 Concorrentes em Recife</a>
+    <div class="sec">Cadastros</div>
+    <a href="#/portfolios" data-r="portfolios">🏢 Meus portfólios empresariais</a>
+    <a href="#/empresas" data-r="empresas">🗂️ Empresas e metas</a>
+    <a href="/conexoes.html">🔌 Conexões e cópias</a>
+    <a href="#/config" data-r="config">⚙️ Configurações e integrações</a>
+  </nav>
+  <main id="app"><div class="carregando"><div class="spinner"></div>Carregando…</div></main>
+</div>
+</body>
+</html>

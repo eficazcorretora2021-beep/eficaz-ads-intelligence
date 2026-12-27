@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conexões e cópias · Eficaz Ads Intelligence</title><link rel="stylesheet" href="/styles.css">
+<style>.cx{max-width:1000px;margin:auto}.cx .card{margin-bottom:14px}.cx table{width:100%;border-collapse:collapse}.cx th,.cx td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--borda)}.cx th{background:#f1f4fa;font-size:12px;text-transform:uppercase;color:var(--sub)}.tag.tag-ok{background:#e3f6ea;color:var(--verde)}.tag.tag-atencao{background:#fff4e0;color:#9a5b00}.tag.tag-erro{background:#fde7e7;color:var(--vermelho)}.tag.tag-off{background:#eef1f6;color:#556}</style></head>
+<body><main class="cx">
+<p><a href="/#/painel">← Voltar ao portal</a></p>
+<div class="card"><h1>Conexões e cópias de segurança</h1>
+<p class="sub">Cada linha é conferida na hora em que você abre esta página. “Funcionando” só aparece quando o dado chega de verdade.</p>
+<div id="lista"><div class="carregando"><div class="spinner"></div>Conferindo cada conexão agora…</div></div></div>
+<div class="card" id="cardBackup" hidden><h2 style="margin-top:0">Cópia de segurança</h2>
+<p>O portal copia todos os dados (empresas, metas, usuários, conexão, histórico e seguidores) uma vez por dia, à meia-noite (horário de Recife), e guarda as últimas 30 cópias. Nada é apagado dos dados originais.</p>
+<p class="mini">As cópias ficam no mesmo armazenamento do portal. Para ter uma cópia fora dele, baixe o arquivo de vez em quando e guarde no computador ou no Drive. O arquivo leva a conexão com a Meta criptografada, mas trate-o como confidencial.</p>
+<div class="linha"><button class="btn peq" id="btnBackup">Fazer cópia agora</button> <a class="btn sec peq" href="/api/conexoes?acao=baixar" download>Baixar cópia (arquivo .json)</a> <span class="mini" id="msgBackup"></span></div></div>
+</main>
+<script>
+(function () {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ESTADOS = { ok: ['Funcionando', 'tag-ok'], atencao: ['Atenção', 'tag-atencao'], erro: ['Com erro', 'tag-erro'], nao_conectado: ['Não conectado', 'tag-off'] };
+  const lista = document.getElementById('lista');
+  async function carregar() {
+    let d;
+    try {
+      const r = await fetch('/api/conexoes?acao=estado', { credentials: 'same-origin' });
+      if (r.status === 401) { lista.innerHTML = '<div class="aviso">Entre no portal primeiro: <a href="/api/auth/login">Entrar com a Meta</a>.</div>'; return; }
+      d = await r.json(); if (!r.ok) throw new Error(d.erro || `Erro ${r.status}`);
+    } catch (e) { lista.innerHTML = `<div class="erro">${esc(e.message)}</div>`; return; }
+    const linhas = d.itens.map((i) => { const [t, c] = ESTADOS[i.estado] || [i.estado, '']; return `<tr><td><b>${esc(i.nome)}</b></td><td><span class="tag ${c}">${esc(t)}</span></td><td class="mini">${esc(i.detalhe)}${i.acao === 'conectar_meta' && d.admin && i.estado !== 'ok' ? ' <a href="/api/auth/login">Conectar de novo</a>' : ''}</td></tr>`; }).join('');
+    lista.innerHTML = `<div class="tabela"><table><thead><tr><th>Fonte</th><th>Estado</th><th>Detalhe</th></tr></thead><tbody>${linhas}</tbody></table></div><p class="mini">Conferido em ${new Date(d.conferidoEm).toLocaleString('pt-BR', { timeZone: 'America/Recife' })}.</p>`;
+    document.getElementById('cardBackup').hidden = !d.admin;
+  }
+  document.getElementById('btnBackup').onclick = async (ev) => {
+    const msg = document.getElementById('msgBackup'); ev.target.disabled = true; msg.textContent = 'Copiando…';
+    try {
+      const r = await fetch('/api/conexoes?acao=backup', { method: 'POST', credentials: 'same-origin' }); const j = await r.json();
+      if (!r.ok) throw new Error(j.erro || `Erro ${r.status}`);
+      msg.textContent = `Cópia feita: ${j.total} arquivo(s)${j.falhas ? `, ${j.falhas} com falha` : ''}.`; carregar();
+    } catch (e) { msg.textContent = e.message; }
+    ev.target.disabled = false;
+  };
+  carregar();
+})();
+</script>
+</body></html>

@@ -1,0 +1,60 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/acoes",
+      "destination": "/api/acoes"
+    },
+    {
+      "source": "/api/conexoes",
+      "destination": "/api/conexoes"
+    },
+    {
+      "source": "/api/cron/backup",
+      "destination": "/api/conexoes?acao=cron"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index?__path=$1"
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60
+    },
+    "api/acoes.js": {
+      "maxDuration": 60
+    },
+    "api/conexoes.js": {
+      "maxDuration": 60
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/seguidores",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/cron/backup",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}

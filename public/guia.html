@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guia das métricas · Eficaz Ads Intelligence</title><link rel="stylesheet" href="/styles.css">
+<style>
+.guia{max-width:960px;margin:auto}
+.guia .card{margin-bottom:14px}
+.guia table{width:100%;border-collapse:collapse}
+.guia th,.guia td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--borda)}
+.guia th{background:#f1f4fa;font-size:12px;text-transform:uppercase;color:var(--sub)}
+.guia .m{font-weight:700;white-space:nowrap}
+.guia .pri{display:grid;gap:10px}
+.guia .pri div{border-left:4px solid var(--azul);padding:8px 12px;background:#f7f9fd;border-radius:0 8px 8px 0}
+.guia .pri div.p2{border-color:var(--amarelo)}
+.guia .pri div.p3{border-color:var(--cinza)}
+.guia .cuidado{border-left:4px solid var(--vermelho);padding:8px 12px;background:#fff6f6;border-radius:0 8px 8px 0;margin:8px 0}
+.guia nav a{margin-right:14px}
+.guia .bom{color:var(--verde);font-weight:600}
+.guia .ruim{color:var(--vermelho);font-weight:600}
+</style></head>
+<body><main class="guia">
+<p><a href="/#/painel">← Voltar ao portal</a></p>
+<div class="card">
+<h1>Guia das métricas</h1>
+<p class="sub">O que cada número do portal significa, como ele é calculado aqui e em quais você deve prestar mais atenção. As faixas de mercado aparecem só na seção “Faixas de referência do nicho”, sempre com a fonte. A comparação mais confiável continua sendo com as suas metas (em Empresas e metas) e com o seu próprio período anterior.</p>
+<nav class="mini"><a href="#leads">Leads: o que são e por que estão assim</a><a href="#faixas">Faixas de referência do nicho</a><a href="#prioridade">O que olhar primeiro</a><a href="#objetivo">Por objetivo da campanha</a><a href="#glossario">Significado de cada métrica</a><a href="#cuidados">Cuidados ao ler o painel</a><a href="#ia">Classificações do Gestor IA</a></nav>
+</div>
+
+<div class="card" id="leads">
+<h2 style="margin-top:0">Leads: o que são e por que a quantidade está assim</h2>
+<p><b>Lead</b> é uma pessoa que <b>deixou os dados de contato</b> (nome, telefone, e-mail) para a empresa entrar em contato depois. No portal, conta como lead quando a Meta registra um destes eventos:</p>
+<ul>
+<li><b>Formulário da Meta</b> (formulário instantâneo que abre dentro do Facebook ou do Instagram);</li>
+<li><b>Cadastro no site</b>, quando o site tem o pixel da Meta instalado e avisa a Meta que a pessoa se cadastrou.</li>
+</ul>
+<p><b>Uma conversa no WhatsApp ou no Direct não é contada como lead.</b> Ela aparece em <b>Conversas iniciadas</b>, que é outro número. Então, se as campanhas são de mensagens, é normal ter muitas conversas e poucos ou nenhum lead. Isso não quer dizer que a campanha está ruim. Quer dizer que o resultado dela está em outro cartão.</p>
+<div class="pri" style="margin:12px 0">
+<div><b>Anúncios que levam para o WhatsApp: como avaliar.</b><br>
+1. Quem clica no anúncio e chama no WhatsApp entra em <b>Conversas iniciadas</b>, não em Leads. Por isso, Leads baixo é o esperado nesses anúncios.<br>
+2. Avalie esses anúncios por <b>Conversas iniciadas</b> (quantas pessoas chamaram) e <b>Custo por conversa</b> (quanto custou cada uma). Esses são os números que importam para eles.<br>
+3. Se <b>Conversas iniciadas</b> também estiver baixa, aí sim há um problema para investigar. Comece pelo CTR (o anúncio chama atenção?) e pela Frequência (o público está cansado?).</div>
+<div class="p2"><b>O portal não sabe quantas conversas viraram venda.</b> A Meta registra que a pessoa chamou, mas não o que aconteceu no atendimento. Para saber quanto cada venda custou em anúncio, anote por fora quantas conversas viraram venda no período e divida o investimento por esse número. Exemplo: R$ 300 investidos e 6 vendas = R$ 50 de anúncio por venda.</div>
+</div>
+<p>Os principais motivos para a quantidade de leads ficar baixa:</p>
+<ol>
+<li>As campanhas são de <b>mensagens</b> ou de outro objetivo, e não de cadastro. É o caso mais comum.</li>
+<li>A campanha manda para o site, mas o <b>site não informa os cadastros à Meta</b> (pixel ausente ou sem o evento de lead). Aí a Meta não vê o cadastro e o portal também não.</li>
+<li>Há campanha de cadastro, mas com <b>pouco investimento ou poucos dias</b> no período escolhido.</li>
+</ol>
+<h2>Diagnóstico com os seus dados</h2>
+<p class="sub">Consulta a Meta agora e mostra, campanha por campanha, o que foi registrado no período e o que o portal contou como lead e como conversa.</p>
+<div class="filtros"><label>Período <select id="dPreset"><option value="7d">Últimos 7 dias</option><option value="14d">Últimos 14 dias</option><option value="30d" selected>Últimos 30 dias</option><option value="este_mes">Este mês</option><option value="mes_anterior">Mês anterior</option><option value="90d">Últimos 90 dias</option></select></label><button class="btn peq" id="dRodar">Analisar</button><span class="mini" id="dEmp"></span></div>
+<div id="diag"></div>
+</div>
+
+<div class="card" id="faixas">
+<h2 style="margin-top:0">Faixas de referência do nicho</h2>
+<p>Cada empresa do portal tem as faixas do <b>próprio ramo</b>, com a leitura de quem gerencia tráfego. Escolha o nicho de cada empresa uma vez (administradores) e as faixas aparecem logo abaixo dela. Leia com estes cuidados:</p>
+<ul class="mini">
+<li><b>A coluna “De onde vem” só usa fontes do mesmo nicho</b> (ótica com ótica, seguros com seguros). Quando não existe número publicado do nicho para uma métrica, a linha diz isso e não mostra número de outro ramo no lugar.</li>
+<li><b>Quase não existem estudos públicos por nicho no Brasil.</b> Os poucos números de ótica e de seguros que existem são de fora do Brasil (em dólar) ou de empresas do setor que não mostram como mediram. Cada linha diz qual é o caso e quanto dá para confiar.</li>
+<li><b>A coluna “Histórico real do nicho”</b> soma as contas do portal marcadas com o mesmo nicho, nos últimos 90 dias. É dado medido do seu próprio negócio, a referência mais confiável que existe aqui, desde que tenha volume.</li>
+<li>Cidade grande, data comercial (Dia das Mães, Black Friday, fim de ano) e público pequeno costumam deixar tudo mais caro.</li>
+</ul>
+<div id="faixasEmpresas"><div class="carregando"><div class="spinner"></div>Carregando empresas…</div></div>
+<p class="mini">Pesquisa feita em dezembro de 2026. O Gestor IA do portal não usa estas faixas. Ele continua comparando com as metas cadastradas e com o histórico real. Se quiser que a IA use alguma faixa, cadastre o valor como meta em <a href="/#/empresas">Empresas e metas</a>.</p>
+</div>
+
+<div class="card" id="prioridade">
+<h2 style="margin-top:0">O que olhar primeiro</h2>
+<p>Leia o painel sempre nesta ordem. Os números de cima dizem se a campanha está dando resultado. Os de baixo ajudam a entender o porquê.</p>
+<div class="pri">
+<div><b>1º · O resultado do objetivo e quanto ele custou.</b> É a métrica mais importante. Se a campanha é de mensagens, olhe <b>Conversas iniciadas</b> e <b>Custo por conversa</b>. Se é de cadastro, <b>Leads</b> e <b>Custo por lead</b>. A tabela “Resultados por campanha” já mostra o resultado certo de cada campanha na coluna <b>Resultado</b> e o custo em <b>Custo por resultado</b>. A pergunta é: o custo está dentro da meta que você definiu e o volume está bom para o seu negócio?</div>
+<div><b>2º · Investimento.</b> Confirme se o gasto está dentro do planejado e se o dinheiro está indo para as campanhas que trazem resultado.</div>
+<div><b>Retorno sobre o investimento (ROAS).</b> Só existe quando as vendas são registradas na Meta, como em loja virtual com pixel. Vendas feitas no WhatsApp ou na loja física não chegam à Meta. Nesse caso, faça a conta por fora, como explicado na seção de Leads.</div>
+<div class="p2"><b>3º · Os indicadores de diagnóstico: CTR, CPM, CPC e Frequência.</b> Use quando o custo por resultado piorar, para descobrir onde está o problema: anúncio pouco atrativo (CTR baixo), público caro ou concorrido (CPM alto), público cansado (frequência subindo).</div>
+<div class="p3"><b>4º · Números de contexto: Alcance, Impressões, Cliques, Interações, Visualizações de vídeo e Seguidores.</b> Mostram o tamanho da entrega. Não são resultado de venda por si só. Só passam a ser o número principal quando o objetivo da campanha é exatamente esse, como reconhecimento ou vídeo.</div>
+</div>
+<p class="mini" style="margin-top:10px">Dica: muitas curtidas, interações ou cliques com poucas conversas ou leads não significa campanha boa. Vale o resultado do objetivo.</p>
+</div>
+
+<div class="card" id="objetivo">
+<h2 style="margin-top:0">Qual número importa em cada tipo de campanha</h2>
+<p class="sub">O portal identifica o objetivo de cada campanha pela configuração dela na Meta e escolhe o resultado principal sozinho.</p>
+<div class="tabela"><table><thead><tr><th>Objetivo da campanha</th><th>Resultado principal</th><th>Custo a acompanhar</th><th>Métricas de apoio</th></tr></thead><tbody>
+<tr><td>Mensagens (WhatsApp, Direct, Messenger)</td><td class="m">Conversas iniciadas</td><td>Custo por conversa</td><td>CTR, CPM, Frequência</td></tr>
+<tr><td>Leads (cadastros)</td><td class="m">Leads</td><td>Custo por lead</td><td>CTR, CPM, Frequência</td></tr>
+<tr><td>Vendas</td><td class="m">Compras</td><td>Custo por compra</td><td>CTR (link), CPC (link), CPM</td></tr>
+<tr><td>Tráfego (visitas ao site)</td><td class="m">Cliques no link</td><td>CPC (link)</td><td>CTR (link), CPM</td></tr>
+<tr><td>Reconhecimento</td><td class="m">Alcance</td><td>Custo por mil pessoas alcançadas</td><td>Frequência, CPM</td></tr>
+<tr><td>Visualizações de vídeo</td><td class="m">Visualizações de vídeo</td><td>Custo por visualização</td><td>CPM, Frequência</td></tr>
+<tr><td>Engajamento</td><td class="m">Interações</td><td>Custo por interação</td><td>CPM, Frequência</td></tr>
+<tr><td>Promoção de app</td><td class="m">Instalações</td><td>Custo por instalação</td><td>CTR, CPM</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="glossario">
+<h2 style="margin-top:0">Significado de cada métrica</h2>
+<div class="tabela"><table><thead><tr><th>Métrica</th><th>O que é</th><th>Como ler</th></tr></thead><tbody>
+<tr><td class="m">Investimento</td><td>Quanto foi gasto em anúncios no período escolhido.</td><td>Não é bom nem ruim sozinho. Sempre olhe junto com o resultado que ele trouxe.</td></tr>
+<tr><td class="m">Alcance</td><td>Quantas pessoas diferentes viram pelo menos um anúncio.</td><td>Mostra o tamanho do público atingido. Mais alcance pelo mesmo valor é melhor.</td></tr>
+<tr><td class="m">Impressões</td><td>Quantas vezes os anúncios apareceram na tela, contando repetições para a mesma pessoa.</td><td>É sempre maior ou igual ao alcance. Serve de base para CTR e CPM.</td></tr>
+<tr><td class="m">Frequência</td><td>Quantas vezes, em média, cada pessoa viu o anúncio. É impressões ÷ alcance.</td><td>Se a frequência sobe e o CTR cai ao mesmo tempo, o público está cansando do anúncio. Hora de trocar o criativo ou ampliar o público.</td></tr>
+<tr><td class="m">Cliques (todos)</td><td>Todos os cliques no anúncio: no link, na foto, no nome da página, em “ver mais”, curtidas e outros.</td><td>Mostra interesse geral. Para saber quantos foram ao site ou ao WhatsApp, o número certo é <b>cliques no link</b>, que aparece nas campanhas de tráfego.</td></tr>
+<tr><td class="m">CTR</td><td>Taxa de cliques: de cada 100 vezes que o anúncio apareceu, quantas viraram clique. É cliques ÷ impressões × 100.</td><td><span class="bom">Maior é melhor.</span> CTR baixo costuma indicar que a imagem, o vídeo ou o texto não chamam atenção do público.</td></tr>
+<tr><td class="m">CPC</td><td>Custo por clique: investimento ÷ cliques.</td><td><span class="bom">Menor é melhor.</span> Sobe quando o anúncio recebe poucos cliques ou quando o público está caro.</td></tr>
+<tr><td class="m">CPM</td><td>Custo para o anúncio aparecer mil vezes: investimento ÷ impressões × 1.000.</td><td><span class="bom">Menor é melhor.</span> CPM alto indica público muito disputado ou muito pequeno. Pode subir em datas comerciais.</td></tr>
+<tr><td class="m">Conversas iniciadas</td><td>Quantas pessoas começaram uma conversa com a empresa (WhatsApp, Direct ou Messenger) depois de ver o anúncio, conforme a Meta registra.</td><td>É o resultado principal das campanhas de mensagens. Lembre que conversa iniciada ainda não é venda: acompanhe quantas viram cliente no seu atendimento.</td></tr>
+<tr><td class="m">Custo por conversa</td><td>Quanto custou, em média, cada conversa iniciada.</td><td><span class="bom">Menor é melhor.</span> Compare com a meta de custo da empresa. Veja o cuidado abaixo sobre o painel geral.</td></tr>
+<tr><td class="m">Leads</td><td>Cadastros recebidos, por formulário da Meta ou pelo site, quando o site informa à Meta.</td><td>Resultado principal das campanhas de cadastro. Vale acompanhar quantos leads respondem ao contato.</td></tr>
+<tr><td class="m">Custo por lead</td><td>Quanto custou, em média, cada cadastro.</td><td><span class="bom">Menor é melhor</span>, desde que os leads sejam bons. Lead barato que nunca atende não ajuda.</td></tr>
+<tr><td class="m">Visualizações de vídeo</td><td>Quantas vezes o vídeo foi assistido por pelo menos 3 segundos.</td><td>Mostra se o começo do vídeo prende a atenção. Só é o número principal em campanhas de vídeo.</td></tr>
+<tr><td class="m">Interações</td><td>Curtidas, comentários, compartilhamentos, salvamentos e cliques na publicação do anúncio.</td><td>Indica que o conteúdo chamou atenção. Não confunda com resultado de venda.</td></tr>
+<tr><td class="m">Seguidores atuais</td><td>Total de seguidores do perfil do Instagram ligado à empresa, no momento da consulta.</td><td>Número de contexto. Mostra o tamanho da audiência própria.</td></tr>
+<tr><td class="m">Novos seguidores</td><td>Saldo de seguidores no período: quem começou a seguir menos quem deixou de seguir. O portal calcula pelo registro diário que ele mesmo grava.</td><td>Mostra se o perfil está crescendo. Aparece “indisponível” para períodos que começam antes do primeiro registro.</td></tr>
+<tr><td class="m">Crescimento de seguidores</td><td>Novos seguidores ÷ seguidores no início do período, em %.</td><td>Bom para comparar meses. Um crescimento pequeno em um perfil grande pode ser muita gente.</td></tr>
+<tr><td class="m">Visitas ao perfil</td><td>Quantas vezes o perfil do Instagram foi visitado.</td><td>Hoje aparece “indisponível”, porque a Meta não liberou essa permissão para o app.</td></tr>
+</tbody></table></div>
+<h2>As setas de comparação</h2>
+<p>Embaixo de cada número, o portal compara com o período anterior de mesmo tamanho. Por exemplo, os últimos 7 dias contra os 7 dias antes deles. <span class="bom">Verde</span> é melhora e <span class="ruim">vermelho</span> é piora. Em custos (CPC, CPM, custo por conversa e por lead) e em frequência, cair é bom e fica verde. <b>“Sem base de comparação”</b> quer dizer que o período anterior não teve esse dado ou teve zero, então não dá para calcular a porcentagem.</p>
+</div>
+
+<div class="card" id="cuidados">
+<h2 style="margin-top:0">Cuidados ao ler o painel</h2>
+<div class="cuidado"><b>Custo por conversa e custo por lead no painel geral.</b> Nos cartões do topo, o portal divide o <b>investimento total</b> de todas as campanhas pelo número de conversas ou de leads. Se você tem campanhas de objetivos diferentes ao mesmo tempo (por exemplo, uma de mensagens e outra de reconhecimento), o gasto da outra entra na conta e o custo parece maior do que é. Para saber o custo real, veja a coluna <b>Custo por resultado</b> de cada campanha na tabela.</div>
+<div class="cuidado"><b>CTR e CPC usam todos os cliques.</b> Nos cartões do topo, CTR e CPC contam qualquer clique no anúncio, não só os que levam ao site ou ao WhatsApp. Por isso eles parecem melhores do que o “CTR (link)” e o “CPC (link)” usados nas campanhas de tráfego.</div>
+<div class="cuidado"><b>Alcance somado.</b> Quando o painel junta várias contas ou várias empresas, o alcance é a soma de cada uma. A mesma pessoa pode ter sido contada mais de uma vez, então o número real de pessoas pode ser menor. O ícone ⓘ no cartão avisa quando isso acontece.</div>
+<div class="cuidado"><b>Poucos dados enganam.</b> Com poucos dias ou poucos resultados, um único dia bom ou ruim muda tudo. O Gestor IA só recomenda pausar ou mudar o orçamento quando há dados suficientes. Por padrão: 1.000 impressões, 5 resultados e 3 dias com entrega. Você pode mudar esses critérios em Empresas e metas.</div>
+<div class="cuidado"><b>“Indisponível” não é zero.</b> Significa que a Meta não entregou aquele dado, por falta de permissão ou porque não existe para aquele caso. O portal nunca inventa ou estima esse número. Passe o mouse no ⓘ para ver o motivo.</div>
+</div>
+
+<div class="card" id="ia">
+<h2 style="margin-top:0">Classificações do Gestor IA</h2>
+<div class="tabela"><table><thead><tr><th>Classificação</th><th>O que quer dizer</th></tr></thead><tbody>
+<tr><td class="m">MANTER</td><td>A campanha está entregando resultado dentro da meta ou da referência. Não mexa sem motivo.</td></tr>
+<tr><td class="m">OTIMIZAR</td><td>Está funcionando, mas algum indicador piorou ou está acima da meta. Ajuste público, criativo ou texto.</td></tr>
+<tr><td class="m">TESTAR</td><td>Há uma oportunidade de melhoria. Teste um novo criativo, público ou variação antes de investir mais.</td></tr>
+<tr><td class="m">REDUZIR INVESTIMENTO</td><td>O custo por resultado está bem acima da referência. Diminua o orçamento enquanto corrige.</td></tr>
+<tr><td class="m">PAUSAR</td><td>Gastou bastante sem trazer resultado proporcional, com dados suficientes para concluir.</td></tr>
+<tr><td class="m">AGUARDAR MAIS DADOS</td><td>Ainda não há dados suficientes para uma conclusão segura. Deixe rodar mais alguns dias.</td></tr>
+</tbody></table></div>
+<p class="mini">A referência de custo é, nesta ordem: a meta que você cadastrou para a empresa, a média das outras campanhas da empresa com o mesmo objetivo, ou o período anterior da própria campanha. Para a IA trabalhar com as suas metas, preencha o custo máximo por resultado em <a href="/#/empresas">Empresas e metas</a>.</p>
+</div>
+<p class="mini" style="text-align:center">Eficaz Ads Intelligence · Dados da Meta Marketing API e Instagram Graph API.</p>
+</main>
+<script>
+(function () {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = (v) => Number(v || 0).toLocaleString('pt-BR');
+  const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const empresa = localStorage.getItem('eai_empresa') || '';
+  const alvo = document.getElementById('diag');
+  document.getElementById('dEmp').textContent = empresa === 'todas' ? 'Todas as empresas' : 'Empresa selecionada no portal';
+  async function rodar() {
+    alvo.innerHTML = '<div class="carregando"><div class="spinner"></div>Consultando a Meta…</div>';
+    let d;
+    try {
+      const r = await fetch(`/api/acoes?empresa=${encodeURIComponent(empresa)}&preset=${document.getElementById('dPreset').value}`, { credentials: 'same-origin' });
+      d = await r.json();
+      if (r.status === 401) { alvo.innerHTML = '<div class="aviso">Entre no portal primeiro: <a href="/api/auth/login">Entrar com a Meta</a>.</div>'; return; }
+      if (!r.ok) throw new Error(d.erro || `Erro ${r.status}`);
+    } catch (e) { alvo.innerHTML = `<div class="erro">${esc(e.message)}</div>`; return; }
+    const camps = d.contas.flatMap((c) => c.campanhas.map((x) => ({ ...x, contaId: c.contaId })));
+    const erros = d.contas.filter((c) => c.erro);
+    if (!camps.length) { alvo.innerHTML = (erros.map((c) => `<div class="erro">${esc(c.contaId)}: ${esc(c.erro)}</div>`).join('')) + '<div class="aviso">Nenhuma campanha com veiculação neste período.</div>'; return; }
+    const tot = (k, f = () => true) => camps.filter(f).reduce((s, x) => s + (x[k] || 0), 0);
+    const inv = tot('investimento');
+    const porCat = {};
+    for (const c of camps) { porCat[c.categoria] = porCat[c.categoria] || { nome: c.categoriaNome, inv: 0, n: 0 }; porCat[c.categoria].inv += c.investimento; porCat[c.categoria].n++; }
+    const leads = tot('leads'); const conversas = tot('conversas');
+    const invMsg = porCat.mensagens?.inv || 0; const invLead = porCat.leads?.inv || 0;
+    const pct = (v) => (inv > 0 ? Math.round((v / inv) * 100) : 0);
+    const achados = [];
+    achados.push(`No período de ${d.periodo.since.split('-').reverse().join('/')} a ${d.periodo.until.split('-').reverse().join('/')}, a Meta registrou <b>${num(leads)} lead(s)</b> e <b>${num(conversas)} conversa(s) iniciada(s)</b>, com investimento de <b>${brl(inv)}</b> em ${camps.length} campanha(s).`);
+    achados.push('Investimento por objetivo: ' + Object.values(porCat).sort((a, b) => b.inv - a.inv).map((x) => `${esc(x.nome)} ${pct(x.inv)}% (${x.n} campanha(s))`).join(' · ') + '.');
+    if (invMsg > 0 && invMsg >= invLead) achados.push(`<b>${pct(invMsg)}% do investimento está em campanhas de Mensagens.</b> Nelas o resultado é conversa iniciada, que não entra na contagem de leads. Por isso é esperado que o número de leads seja baixo: o resultado dessas campanhas aparece no cartão <b>Conversas iniciadas</b>.`);
+    if (!porCat.leads) achados.push('Nenhuma campanha com objetivo de <b>cadastro (leads)</b> teve veiculação neste período. Os leads que aparecem vêm de campanhas de outros objetivos.');
+    else {
+      const cl = camps.filter((c) => c.categoria === 'leads');
+      const semLead = cl.filter((c) => !c.leads && c.investimento > 0);
+      achados.push(`Campanhas de cadastro: ${cl.length}, com ${brl(invLead)} investidos e ${num(tot('leads', (c) => c.categoria === 'leads'))} lead(s).`);
+      if (semLead.length) achados.push(`<span class="ruim">Atenção:</span> ${semLead.map((c) => `“${esc(c.nome)}”`).join(', ')} gastou sem registrar nenhum lead. Se ela manda para o site, confira se o site tem o pixel da Meta com o evento de cadastro (Lead) configurado.`);
+    }
+    const linhas = camps.map((c) => `<tr><td><b>${esc(c.nome)}</b><div class="mini">${esc(c.objetivo)} · analisada como ${esc(c.categoriaNome)}</div></td><td class="n">${brl(c.investimento)}</td><td class="n">${num(c.leads)}</td><td class="n">${num(c.conversas)}</td>
+      <td><details><summary class="mini">${c.acoes.length} tipo(s) de ação</summary><table>${c.acoes.map((a) => `<tr><td class="mini">${esc(a.nome || a.tipo)}${a.nome ? ` <span style="color:var(--cinza)">(${esc(a.tipo)})</span>` : ''}</td><td class="n mini">${num(a.valor)}</td><td class="mini">${a.contaComo ? `<b>conta em ${esc(a.contaComo)}</b>` : ''}</td></tr>`).join('') || '<tr><td class="mini">Nenhuma ação registrada.</td></tr>'}</table></details></td></tr>`).join('');
+    alvo.innerHTML = erros.map((c) => `<div class="erro">${esc(c.contaId)}: ${esc(c.erro)}</div>`).join('')
+      + `<div class="ok" style="margin:10px 0">${achados.map((x) => `<p style="margin:6px 0">${x}</p>`).join('')}</div>`
+      + `<div class="tabela"><table><thead><tr><th>Campanha</th><th class="n">Investimento</th><th class="n">Leads</th><th class="n">Conversas</th><th>O que a Meta registrou</th></tr></thead><tbody>${linhas}</tbody></table></div>`
+      + '<p class="mini">“Lead (total da Meta)” já soma formulário e site; quando ele existe, o portal usa só ele para não contar duas vezes.</p>';
+  }
+  document.getElementById('dRodar').onclick = rodar;
+  rodar();
+})();
+</script>
+<script>
+(function () {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const L = (url, txt) => `<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
+  const F = {
+    trafiusMsg: L('https://trafius.com.br/blog/campanha-de-mensagens-no-whatsapp-fluxo-e-metricas', 'Trafius, abr/2026'),
+    trafiusCpm: L('https://trafius.com.br/blog/cpm-medio-facebook-ads-brasil-2026', 'Trafius, abr/2026'),
+    stopa: L('https://eduardostopa.com.br/custo-por-conversa-clinicas-benchmark.html', 'Eduardo Stopa, abr a jul/2026'),
+    superCtr: L('https://www.superads.ai/facebook-ads-costs/ctr-click-through-rate/brazil', 'Superads, dez/2025 a nov/2026'),
+    superCpc: L('https://www.superads.ai/facebook-ads-costs/cpc-cost-per-click/brazil', 'Superads'),
+    bmOtica: L('https://www.benchmarketing.org/benchmarks/industries/optometry', 'Benchmarketing'),
+    bmSeguros: L('https://www.benchmarketing.org/benchmarks/industries/insurance', 'Benchmarketing'),
+    localiq: L('https://www.wordstream.com/wp-content/uploads/2026/09/ws-guide-facebook-ads-benchmarks-2026.pdf', 'LocaliQ/WordStream, abr/2025 a jun/2026'),
+    bmUnhas: L('https://www.benchmarketing.org/benchmarks/industries/nail-salons', 'Benchmarketing'),
+    madweb: L('https://www.madweb.com.br/blog/marketing-digital-para-oticas-sao-paulo/', 'Madweb, out/2026'),
+    social: L('https://socialzap.com.br/quanto-investir-anuncios-otica/', 'SocialZap, set/2026'),
+    pasquale: L('https://giorgiopasquale.com/blog/meta-ads-custo-por-lead/', 'Giorgio Pasquale, 2026'),
+    marketek: L('https://marketek.digital/blog/trafego-pago-corretores-seguros/', 'Marketek, fev/2026'),
+    bibDoc: L('https://developers.facebook.com/docs/graph-api/reference/archived-ad/', 'documentação da Meta, consultada em 22/12/2026'),
+    bibRecife: L('https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=BR&q=%C3%B3tica%20recife&search_type=keyword_unordered', 'abrir a busca “ótica recife” na Biblioteca de Anúncios'),
+  };
+  const ctrBrasil = (extra = '') => ['CTR', '<b>1% a 2%</b><br><span class="mini">Alerta: abaixo de 0,8%</span>',
+    'Abaixo de 0,8%, o anúncio não está chamando atenção: troque a imagem, o vídeo ou a primeira frase. Acima de 2% é ótimo. No painel, o CTR conta todos os cliques, então pode ficar um pouco acima disso.',
+    `Média do Brasil, todos os ramos: 1,32%, variando de 0,49% a 2,16% entre os meses, em milhares de contas (${F.superCtr}). Alerta de 0,8% (${F.trafiusMsg}).${extra} <b>Confiança média.</b>`];
+  const cpcSem = ['CPC', '<b>Sem faixa confiável em reais</b>', 'Use para comparar os anúncios entre si: o que tiver CPC bem maior que os outros merece revisão.',
+    `A única média do Brasil é em dólar (cerca de US$ 0,20, de US$ 0,11 a US$ 0,26) e não separa ramos (${F.superCpc}).`];
+  const freq = ['Frequência', '<b>Sem faixa publicada confiável</b>', 'Regra prática de gestor: se a frequência sobe e o CTR cai junto, o público cansou do anúncio. Troque o criativo.', 'Não encontramos estudo com faixa medida para o Brasil.'];
+  const vendaSem = ['Conversas ou leads que viram cliente', '<b>Sem faixa confiável</b>', 'É o número que mais importa para o caixa e só a empresa tem. Anote quantos contatos viraram cliente. Se a taxa cair muito, revise primeiro o atendimento e a oferta, não o anúncio.', 'Não encontramos estudo medido para este ramo.'];
+  const NICHOS = {
+    otica: { nome: 'Ótica', linhas: [
+      ['Custo por conversa (WhatsApp)', '<b>Sem número publicado de ótica</b>', 'É o número principal de anúncios para WhatsApp. Sem régua pública do nicho, compare com a coluna do histórico real: se o custo da semana ficar bem acima da sua média (por exemplo, 50% a mais) por duas ou três semanas, troque criativo ou oferta.', 'Não encontramos medição pública de custo por conversa de óticas, nem no Brasil nem fora. <b>A referência do nicho é o histórico da sua conta.</b>', 'custoConversa'],
+      ['CPM', '<b>Sem faixa de ótica em reais</b><br><span class="mini">Fora do Brasil: cerca de US$ 16 a US$ 17</span>', 'Use para ver se o público ficou caro. CPM subindo muito acima da sua média indica público pequeno ou disputado (por exemplo, em datas comerciais).', `Ótica e optometria: US$ 16,66 (Meta) e US$ 15,76 (Facebook), média dez/2025 a nov/2026, por modelo estatístico, país não informado (${F.bmOtica}). Em dólar e provavelmente fora do Brasil: não converta direto para real. <b>Confiança baixa.</b>`, 'cpm'],
+      ['CTR', '<b>Cerca de 1,4% a 1,5%</b>', 'Bem abaixo disso, o anúncio não está chamando atenção: troque a imagem, o vídeo ou a primeira frase. No painel, o CTR conta todos os cliques, então pode ficar um pouco acima.', `Ótica e optometria: 1,44% (Meta) e 1,52% (Facebook), média dez/2025 a nov/2026, por modelo estatístico, país não informado (${F.bmOtica}). Percentual muda menos entre países do que preço, por isso serve melhor que o CPM. <b>Confiança baixa a média.</b>`, 'ctr'],
+      ['CPC', '<b>Sem faixa de ótica em reais</b><br><span class="mini">Fora do Brasil: cerca de US$ 1,04 a US$ 1,16</span>', 'Use para comparar os anúncios entre si: o que tiver CPC bem maior que os outros merece revisão.', `Ótica e optometria: US$ 1,16 (Meta) e US$ 1,04 (Facebook), por modelo estatístico, país não informado (${F.bmOtica}). Em dólar: não converta direto para real. <b>Confiança baixa.</b>`, 'cpc'],
+      ['Frequência', '<b>Sem número publicado de ótica</b>', 'Regra prática de gestor: se a frequência sobe e o CTR cai junto, o público cansou do anúncio. Troque o criativo.', 'Não encontramos estudo de frequência para óticas.', 'frequencia'],
+      ['Custo por lead (formulário)', '<b>Sem faixa confiável</b>', 'Só vale para campanhas de cadastro. Compare com o que cada venda rende.', `O único número de ótica (R$ 65) é um exemplo ilustrativo de agência que atende óticas, sem medição (${F.social}). <b>Confiança muito baixa.</b>`, 'custoLead'],
+      ['Conversas que viram venda', '<b>Sem faixa confiável</b>', 'Anote quantas conversas viraram venda. Abaixo de 1 em cada 10, revise o atendimento e a oferta antes do anúncio.', `O limite de 10% é opinião de uma agência que atende óticas, sem estudo (${F.social}). <b>Confiança baixa.</b>`],
+      ['Óticas de Recife que anunciam (o que é público)', '<b>4 de 10 óticas com anúncio no ar</b><br><span class="mini">Consulta de 22/12/2026</span>', 'Das 10 óticas de Recife que conferimos, 4 tinham anúncio no ar: Diniz (~10), Carla Farias (~6), Óculos Mania Prime (~6) e Carol (pelo menos 1). Das outras 6, cinco anunciaram na Black Friday e pararam, e a B Sales não tem nenhum anúncio na Biblioteca. O anúncio mais antigo no ar roda desde 20/08/2026, o que sugere que dá resultado. Quase todas levam para o WhatsApp, como você. O preço que elas usam para chamar atenção: óculos completo a partir de R$ 99, armação a partir de R$ 99,90 ou armação a partir de R$ 199 com lente grátis em 10x.', `Biblioteca de Anúncios da Meta, contagem feita por nós em 22/12/2026 (detalhes na página <a href="/concorrentes.html">Concorrentes</a>). A Meta não mostra gasto, cliques nem conversas de anúncio comercial (${F.bibDoc}), então <b>não existe média de custo das óticas de Recife</b>. Procuramos também resultados publicados por agências e gestores que atendem óticas no Brasil (dez/2026): só achamos exemplos ilustrativos, sem medição. <b>Confiança alta na contagem, nenhuma sobre custo.</b>`],
+      ['Investimento mensal', '<b>R$ 1.500 a R$ 4.000 por loja</b>', 'Menos que isso gera poucos dados para aprender. Avalie em ciclos de pelo menos 30 dias.', `Sugestão de duas agências que atendem óticas, sem metodologia: R$ 1.500 a R$ 3.000 em cidade média (${F.social}) e R$ 1.500 a R$ 4.000 para ótica de bairro em São Paulo (${F.madweb}). <b>Confiança baixa.</b>`, 'investimento'],
+    ] },
+    beleza: { nome: 'Beleza (unhas, salão, estética)', linhas: [
+      ['Custo por conversa (WhatsApp)', '<b>R$ 8 a R$ 25</b>', 'Para serviço de ticket menor (unhas, cabelo), procure ficar na parte de baixo da faixa, perto de R$ 8 a R$ 12. Se o custo por conversa se aproxima do preço do serviço, a conta não fecha.', `Serviços locais (clínicas, estética): R$ 8 a R$ 25, estimativa sem metodologia (${F.trafiusMsg}). <b>Confiança baixa a média.</b> Não é dado específico de salão de unhas.`],
+      ['CPM', '<b>R$ 10 a R$ 24</b>', 'Acima de uns R$ 25, o público está pequeno ou disputado: amplie o raio ou a idade.', `Serviços locais: R$ 10 a R$ 22. E-commerce de moda e beleza: R$ 14 a R$ 24. Sem metodologia (${F.trafiusCpm}). <b>Confiança baixa a média.</b>`],
+      ctrBrasil(` Salões de unhas: 2,34%, por modelo estatístico, país não informado (${F.bmUnhas}).`), cpcSem, freq, vendaSem,
+    ] },
+    seguros: { nome: 'Corretora de seguros', linhas: [
+      ['Custo por lead', '<b>R$ 10 a R$ 40</b>', 'Seguro tem comissão alta, então aceita lead mais caro que comércio. Acima de uns R$ 40 por várias semanas, revise público e oferta.', `Meta Ads para corretoras de seguros no Brasil: R$ 10 a R$ 35, alvo abaixo de R$ 40, sem dizer como mediu (${F.marketek}). <b>Confiança baixa.</b>`, 'custoLead'],
+      ['Custo por conversa (WhatsApp)', '<b>Sem número publicado de seguros</b>', 'Use o custo por lead acima como teto aproximado e compare com o histórico real ao lado.', 'Não encontramos estudo de custo por conversa para seguros. <b>A referência do nicho é o histórico da sua conta.</b>', 'custoConversa'],
+      ['CPC', '<b>R$ 0,50 a R$ 4</b><br><span class="mini">EUA: US$ 0,86</span>', 'Use para comparar anúncios entre si.', `Corretoras no Brasil: R$ 0,50 a R$ 4, sem fonte (${F.marketek}). Seguros nos EUA, campanhas de tráfego: US$ 0,86, mediana de 1.892 campanhas de vários ramos (${F.localiq}). <b>Confiança baixa a média.</b>`, 'cpc'],
+      ['CTR', '<b>Cerca de 1,3% a 1,5%</b>', 'Bem abaixo disso, o anúncio não está chamando atenção: troque a imagem, o vídeo ou a primeira frase.', `Seguros nos EUA, campanhas de tráfego: 1,46%, medido (${F.localiq}). Seguros: 1,28%, estimativa com dados de 2023 e 2024 (${F.bmSeguros}). Nenhum dos dois é do Brasil. <b>Confiança média.</b>`, 'ctr'],
+      ['CPM', '<b>Sem número publicado de seguros</b>', 'Compare com a sua média: CPM subindo muito indica público pequeno ou disputado.', 'Não encontramos CPM publicado para seguros.', 'cpm'],
+      ['Frequência', '<b>Sem número publicado de seguros</b>', 'Regra prática de gestor: se a frequência sobe e o CTR cai junto, o público cansou do anúncio. Troque o criativo.', 'Não encontramos estudo de frequência para seguros.', 'frequencia'],
+      ['Leads que viram cliente', '<b>15% a 30%</b>', 'Abaixo de 15%, revise o atendimento e a velocidade de resposta antes do anúncio.', `Corretoras de seguros no Brasil, sem fonte (${F.marketek}). <b>Confiança baixa.</b>`],
+    ] },
+    imoveis: { nome: 'Corretora de imóveis / imobiliária', linhas: [
+      ['Custo por conversa (WhatsApp)', '<b>R$ 20 a R$ 60 ou mais</b>', 'Imóvel é decisão grande e cara, então a conversa custa mais. Olhe também quantas conversas viram visita.', `Setor imobiliário, estimativa sem metodologia (${F.trafiusMsg}). <b>Confiança baixa.</b>`],
+      ['Custo por lead', '<b>R$ 30 a R$ 100</b>', 'Lead barato demais costuma ser frio. Acompanhe quantos atendem e marcam visita.', `Adaptado de dados globais (${F.pasquale}). <b>Confiança baixa.</b>`],
+      ctrBrasil(), cpcSem, freq, vendaSem,
+    ] },
+    outro: { nome: 'Outro ramo (sem faixa)', linhas: [] },
+  };
+  const box = document.getElementById('faixasEmpresas');
+  const tabela = (n) => (!n || !NICHOS[n] || !NICHOS[n].linhas.length
+    ? '<div class="aviso">Ainda não há faixas pesquisadas para este ramo. Compare com as metas da empresa e com o período anterior. Peça ao suporte para incluir o ramo.</div>'
+    : `<div class="tabela"><table><thead><tr><th>Métrica</th><th>Faixa esperada</th><th>Leitura do especialista</th><th>De onde vem e confiança (só do nicho)</th><th>Histórico real do nicho (90 dias)</th></tr></thead><tbody>${NICHOS[n].linhas.map((l) => `<tr><td class="m">${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td class="mini">${l[3]}</td><td class="mini" data-real="${l[4] || ''}">${l[4] ? 'carregando…' : '—'}</td></tr>`).join('')}</tbody></table></div><p class="mini" data-realnota></p>`);
+  const FMT = {
+    custoConversa: (v) => `R$ ${v.toFixed(2).replace('.', ',')}`, custoLead: (v) => `R$ ${v.toFixed(2).replace('.', ',')}`,
+    cpm: (v) => `R$ ${v.toFixed(2).replace('.', ',')}`, cpc: (v) => `R$ ${v.toFixed(2).replace('.', ',')}`,
+    ctr: (v) => `${v.toFixed(2).replace('.', ',')}%`, frequencia: (v) => v.toFixed(2).replace('.', ','),
+    investimento: (v) => `R$ ${Math.round(v / 3).toLocaleString('pt-BR')} por mês (média)`,
+  };
+  const cacheReal = {};
+  async function realNicho(nicho, empresas) {
+    if (cacheReal[nicho]) return cacheReal[nicho];
+    cacheReal[nicho] = (async () => {
+      const doNicho = empresas.filter((e) => e.nicho === nicho);
+      const vistas = new Set(); const tot = { investimento: 0, impressoes: 0, cliques: 0, conversas: 0, leads: 0 }; const nomes = []; let freq = null; let erros = 0;
+      for (const e of doNicho) {
+        try {
+          const r = await fetch(`/api/painel?empresa=${encodeURIComponent(e.id)}&preset=90d`, { credentials: 'same-origin' });
+          if (!r.ok) { erros++; continue; }
+          const j = await r.json();
+          const contas = (j.escopo?.contas || []).map((c) => c.id);
+          if (contas.length && contas.every((c) => vistas.has(c))) continue;
+          contas.forEach((c) => vistas.add(c));
+          const a = j.totais?.atual || {};
+          if (!(a.investimento > 0)) continue;
+          for (const k of Object.keys(tot)) tot[k] += Number(a[k]) || 0;
+          nomes.push(e.nome); freq = nomes.length === 1 ? a.frequencia : null;
+        } catch (_) { erros++; }
+      }
+      const d = (x, y, m = 1) => (y > 0 ? (x / y) * m : null);
+      return { nomes, erros, tot, v: { custoConversa: d(tot.investimento, tot.conversas), custoLead: d(tot.investimento, tot.leads), cpm: d(tot.investimento, tot.impressoes, 1000), cpc: d(tot.investimento, tot.cliques), ctr: d(tot.cliques, tot.impressoes, 100), frequencia: freq, investimento: tot.investimento || null } };
+    })();
+    return cacheReal[nicho];
+  }
+  async function preencherReal(alvo, nicho, empresas) {
+    if (!nicho || !NICHOS[nicho]?.linhas.length) return;
+    const R = await realNicho(nicho, empresas);
+    const poucoVolume = R.tot.impressoes < 10000 || (R.tot.conversas + R.tot.leads) < 30;
+    alvo.querySelectorAll('td[data-real]').forEach((td) => {
+      const k = td.dataset.real; if (!k) return;
+      const v = R.v[k];
+      if (!R.nomes.length) { td.innerHTML = 'Indisponível: nenhuma conta deste nicho investiu nos últimos 90 dias.'; return; }
+      if (v === null || v === undefined || !isFinite(v)) { td.innerHTML = k === 'frequencia' && R.nomes.length > 1 ? 'Indisponível: não dá para somar frequência de contas diferentes.' : 'Indisponível no período.'; return; }
+      td.innerHTML = `<b>${FMT[k](v)}</b>`;
+    });
+    const nota = alvo.querySelector('[data-realnota]');
+    if (nota) nota.innerHTML = R.nomes.length
+      ? `Histórico real: ${esc(R.nomes.join(' + '))}, últimos 90 dias, R$ ${Math.round(R.tot.investimento).toLocaleString('pt-BR')} investidos, ${R.tot.conversas.toLocaleString('pt-BR')} conversas e ${R.tot.leads.toLocaleString('pt-BR')} leads.${poucoVolume ? ' <b>Pouco volume ainda: use com cuidado.</b>' : ''}${R.erros ? ` ${R.erros} empresa(s) não carregaram.` : ''}`
+      : '';
+  }
+  async function carregar() {
+    let empresas;
+    try {
+      const r = await fetch('/api/empresas', { credentials: 'same-origin' });
+      if (r.status === 401) { box.innerHTML = '<div class="aviso">Entre no portal para ver as faixas de cada empresa: <a href="/api/auth/login">Entrar com a Meta</a>.</div>'; return; }
+      empresas = (await r.json()).empresas || [];
+    } catch (e) { box.innerHTML = `<div class="erro">${esc(e.message)}</div>`; return; }
+    const ops = (sel) => `<option value="">Escolha o nicho…</option>${Object.entries(NICHOS).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(v.nome)}</option>`).join('')}`;
+    box.innerHTML = empresas.map((e) => `<div class="card" style="margin:12px 0;border-left:4px solid ${esc(e.cor || '#0f62fe')}">
+      <div class="linha" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:16px">${esc(e.nome)}</b>
+      <label class="mini">Nicho: <select data-emp="${esc(e.id)}">${ops(e.nicho)}</select></label><span class="mini" id="msg-${esc(e.id)}"></span></div>
+      <div id="tab-${esc(e.id)}" style="margin-top:8px">${e.nicho ? tabela(e.nicho) : '<div class="aviso">Escolha o nicho desta empresa para ver as faixas.</div>'}</div></div>`).join('') || '<div class="aviso">Nenhuma empresa cadastrada.</div>';
+    empresas.forEach((e) => preencherReal(document.getElementById(`tab-${e.id}`), e.nicho, empresas));
+    box.querySelectorAll('select[data-emp]').forEach((sel) => {
+      sel.onchange = async () => {
+        const id = sel.dataset.emp; const msg = document.getElementById(`msg-${id}`);
+        document.getElementById(`tab-${id}`).innerHTML = sel.value ? tabela(sel.value) : '<div class="aviso">Escolha o nicho desta empresa para ver as faixas.</div>';
+        const emp = empresas.find((x) => x.id === id); if (emp) emp.nicho = sel.value || null;
+        Object.keys(cacheReal).forEach((k) => delete cacheReal[k]);
+        preencherReal(document.getElementById(`tab-${id}`), sel.value, empresas);
+        msg.textContent = 'Salvando…';
+        try {
+          const r = await fetch(`/api/empresas/${encodeURIComponent(id)}`, { method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nicho: sel.value }) });
+          const j = await r.json().catch(() => ({}));
+          msg.innerHTML = r.ok ? '<span class="bom">Salvo.</span>' : `<span class="ruim">${esc(j.erro || 'Não foi possível salvar.')}</span>`;
+        } catch (e) { msg.innerHTML = `<span class="ruim">${esc(e.message)}</span>`; }
+      };
+    });
+  }
+  carregar();
+})();
+</script>
+</body></html>
