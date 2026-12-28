@@ -6,6 +6,15 @@
 <p class="sub">Cada linha é conferida na hora em que você abre esta página. “Funcionando” só aparece quando o dado chega de verdade.</p>
 <p class="mini">“Não conectado” não é defeito: é uma fonte que ainda não foi ligada. Cada uma depende de um acesso na sua conta (Meta ou Google), e nenhuma conta sua pode ser ligada sem você entrar e autorizar. Por isso cada linha diz qual é o próximo passo.</p>
 <div id="lista"><div class="carregando"><div class="spinner"></div>Conferindo cada conexão agora…</div></div></div>
+<div class="card" id="cardGoogleCliente" hidden><h2 style="margin-top:0">Acesso do portal no Google</h2>
+<p>Cole aqui os dois códigos que o Google Cloud mostrou quando você criou o acesso no modo pessoal. A chave secreta fica guardada criptografada e não aparece mais na tela.</p>
+<form id="fGoogle"><p><label>ID do cliente<br><input name="cid" placeholder="...apps.googleusercontent.com" autocomplete="off" required style="width:100%;max-width:560px"></label></p>
+<p><label>Chave secreta do cliente<br><input name="secreto" type="password" placeholder="GOCSPX-..." autocomplete="off" required style="width:100%;max-width:560px"></label></p>
+<div class="linha"><button class="btn peq">Salvar acesso do Google</button> <span class="mini" id="msgGoogleCliente"></span></div></form></div>
+<div class="card" id="cardGoogle" hidden><h2 style="margin-top:0">Google Search Console</h2>
+<p>Traz para o portal as buscas reais que fizeram o site da ótica aparecer no Google: quantas vezes apareceu, quantos clicaram e em que posição. O portal só lê; não muda nada na sua conta.</p>
+<p class="mini">Entre com a <b>mesma conta Google</b> que abre o Search Console e, na tela do Google, deixe marcada a permissão de ver os dados do Search Console.</p>
+<div class="linha"><a class="btn peq" id="btnGoogle" href="/api/google/login">Ligar o Search Console</a> <span class="mini" id="msgGoogle"></span></div></div>
 <div class="card" id="cardSite" hidden><h2 style="margin-top:0">Chave do site da ótica</h2>
 <p>Liga ao portal as visitas, os cliques e os contatos que o site já registra. Só chegam números, sem nome nem telefone de clientes.</p>
 <p class="mini">Onde achar: entre no painel do site (www.oticaeficaz.com.br/admin), abra <b>Configurações &gt; Integrações</b> e copie a chave que começa com <code>oe_</code>.</p>
@@ -29,7 +38,7 @@
     } catch (e) { lista.innerHTML = `<div class="erro">${esc(e.message)}</div>`; return; }
     const linhas = d.itens.map((i) => { const [t, c] = ESTADOS[i.estado] || [i.estado, '']; return `<tr><td><b>${esc(i.nome)}</b></td><td><span class="tag ${c}">${esc(t)}</span></td><td class="mini">${esc(i.detalhe)}${i.passo && i.estado !== 'ok' ? `<div style="margin-top:4px"><b>${i.quem === 'voce' ? 'Próximo passo, depende de você:' : 'Próximo passo, falta construir:'}</b> ${esc(i.passo)}</div>` : ''}${i.acao === 'conectar_meta' && d.admin && i.estado !== 'ok' ? ' <a href="/api/auth/login">Conectar de novo</a>' : ''}</td></tr>`; }).join('');
     lista.innerHTML = `<div class="tabela"><table><thead><tr><th>Fonte</th><th>Estado</th><th>Detalhe</th></tr></thead><tbody>${linhas}</tbody></table></div><p class="mini">Conferido em ${new Date(d.conferidoEm).toLocaleString('pt-BR', { timeZone: 'America/Recife' })}.</p>`;
-    document.getElementById('cardBackup').hidden = !d.admin; document.getElementById('cardSite').hidden = !d.admin;
+    document.getElementById('cardBackup').hidden = !d.admin; document.getElementById('cardSite').hidden = !d.admin; document.getElementById('cardGoogle').hidden = !(d.admin && d.googlePronto); document.getElementById('cardGoogleCliente').hidden = !(d.admin && !d.googlePronto);
   }
   document.getElementById('btnBackup').onclick = async (ev) => {
     const msg = document.getElementById('msgBackup'); ev.target.disabled = true; msg.textContent = 'Copiando…';
@@ -48,6 +57,20 @@
       msg.textContent = 'Chave salva e conferida.'; ev.target.reset(); carregar();
     } catch (e) { msg.textContent = e.message; }
   };
+  document.getElementById('fGoogle').onsubmit = async (ev) => {
+    ev.preventDefault(); const msg = document.getElementById('msgGoogleCliente'); msg.textContent = 'Salvando…';
+    try {
+      const r = await fetch('/api/conexoes?acao=google_cliente', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: ev.target.cid.value, secreto: ev.target.secreto.value }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.erro || `Erro ${r.status}`);
+      ev.target.reset(); msg.textContent = 'Salvo. Agora clique em “Ligar o Search Console”.'; carregar();
+    } catch (e) { msg.textContent = e.message; }
+  };
+  const pg = new URLSearchParams(location.search).get('google');
+  if (pg) {
+    const MSG = { ok: 'Search Console ligado.', access_denied: 'Você cancelou na tela do Google. Nada foi ligado.', sem_permissao: 'Só administradores podem ligar o Google.', erro: new URLSearchParams(location.search).get('msg') || 'Não deu certo. Tente de novo.' };
+    const el = document.createElement('div'); el.className = pg === 'ok' ? 'aviso' : 'erro'; el.textContent = MSG[pg] || MSG.erro;
+    document.querySelector('.cx .card').prepend(el); history.replaceState(null, '', '/conexoes.html');
+  }
   carregar();
 })();
 </script>

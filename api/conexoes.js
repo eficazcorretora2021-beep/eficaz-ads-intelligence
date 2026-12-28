@@ -3,6 +3,8 @@ import { verify, parseCookies } from '../lib/security.js';
 import { obterAcesso } from '../lib/data.js';
 import { estadoConexoes, resumoMeta, buscarResumoSite, salvarChaveSite } from '../lib/conexoes.js';
 import { fazerBackup, montarCopia } from '../lib/backup.js';
+import { urlEntrada, concluirEntrada, buscasGsc, salvarClienteGoogle } from '../lib/google.js';
+import { cookie } from '../lib/security.js';
 
 function send(res, status, data, headers = {}) {
   res.statusCode = status;
@@ -10,6 +12,16 @@ function send(res, status, data, headers = {}) {
   res.setHeader('Cache-Control', 'no-store');
   for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
   res.end(JSON.stringify(data));
+}
+
+function base(req) {
+  if (process.env.APP_URL) return process.env.APP_URL.replace(/[/]$/, '');
+  return `${req.headers['x-forwarded-proto'] || 'https'}://${req.headers['x-forwarded-host'] || req.headers.host}`;
+}
+function ir(res, url, headers = {}) {
+  res.statusCode = 302; res.setHeader('Location', url); res.setHeader('Cache-Control', 'no-store');
+  for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
+  res.end();
 }
 
 async function corpo(req) {
@@ -45,9 +57,27 @@ export default async function handler(req, res) {
       const dia = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
       return send(res, 200, await buscarResumoSite({ desde: dia.test(q.desde || '') ? q.desde : undefined, ate: dia.test(q.ate || '') ? q.ate : undefined }));
     }
+    if (acao === 'gsc') {
+      const dia = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+      const ate = dia.test(q.ate || '') ? q.ate : new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+      const desde = dia.test(q.desde || '') ? q.desde : new Date(Date.now() - 3 * 3600e3 - 89 * 86400000).toISOString().slice(0, 10);
+      return send(res, 200, await buscasGsc({ desde, ate }));
+    }
+    if (acao === 'google_callback') {
+      if (!admin) return ir(res, '/conexoes.html?google=sem_permissao');
+      if (q.error) return ir(res, `/conexoes.html?google=${encodeURIComponent(q.error)}`);
+      try { await concluirEntrada({ code: q.code, state: q.state, cookieEstado: parseCookies(req).eai_google, base: base(req) }); }
+      catch (e) { return ir(res, `/conexoes.html?google=erro&msg=${encodeURIComponent(e.message)}`, { 'Set-Cookie': cookie('eai_google', '', { maxAge: 0 }) }); }
+      return ir(res, '/conexoes.html?google=ok', { 'Set-Cookie': cookie('eai_google', '', { maxAge: 0 }) });
+    }
     if (!admin) return send(res, 403, { erro: 'Apenas administradores podem realizar esta ação.' });
     if (acao === 'backup' && req.method === 'POST') return send(res, 200, await fazerBackup());
+    if (acao === 'google_cliente' && req.method === 'POST') { const b = await corpo(req); return send(res, 200, await salvarClienteGoogle({ id: b.id, secreto: b.secreto })); }
     if (acao === 'site_chave' && req.method === 'POST') return send(res, 200, await salvarChaveSite((await corpo(req)).chave));
+    if (acao === 'google_login') {
+      const { url, cookie: c } = await urlEntrada(base(req));
+      return ir(res, url, { 'Set-Cookie': cookie('eai_google', c, { maxAge: 600 }) });
+    }
     if (acao === 'baixar') {
       const dia = new Date().toISOString().slice(0, 10);
       return send(res, 200, await montarCopia(), { 'Content-Disposition': `attachment; filename="eficaz-ads-backup-${dia}.json"` });

@@ -13,6 +13,14 @@
       "destination": "/api/conexoes?acao=cron"
     },
     {
+      "source": "/api/google/login",
+      "destination": "/api/conexoes?acao=google_login"
+    },
+    {
+      "source": "/api/google/callback",
+      "destination": "/api/conexoes?acao=google_callback"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/index?__path=$1"
     }

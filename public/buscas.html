@@ -1,11 +1,16 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O que as pessoas procuram · Eficaz Ads Intelligence</title><link rel="stylesheet" href="/styles.css">
-<style>.bx{max-width:1100px;margin:auto}.bx .card{margin-bottom:14px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#eef3ff;color:#1d3d8f;border-radius:14px;padding:3px 10px;font-size:13px}.chip.conc{background:#fff4e0;color:#8a5200}.chip.nossa{background:#e3f6ea;color:#17663a}.acao{background:#f6f8fb;border-left:3px solid #0f62fe;padding:8px 12px;margin:8px 0;border-radius:4px}.acao b{display:block;margin-bottom:2px}.perg li{margin:3px 0}.cuidado{background:#fde7e7;border-left:3px solid #c62828;padding:8px 12px;border-radius:4px;margin:8px 0}</style></head>
+<style>.bx{max-width:1100px;margin:auto}.bx .card{margin-bottom:14px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#eef3ff;color:#1d3d8f;border-radius:14px;padding:3px 10px;font-size:13px}.chip.conc{background:#fff4e0;color:#8a5200}.chip.nossa{background:#e3f6ea;color:#17663a}.acao{background:#f6f8fb;border-left:3px solid #0f62fe;padding:8px 12px;margin:8px 0;border-radius:4px}.acao b{display:block;margin-bottom:2px}.perg li{margin:3px 0}.n{text-align:right}.cuidado{background:#fde7e7;border-left:3px solid #c62828;padding:8px 12px;border-radius:4px;margin:8px 0}</style></head>
 <body><main class="bx">
 <p><a href="/#/painel">← Voltar ao portal</a></p>
 <div class="card"><h1>O que as pessoas procuram no Google</h1>
 <p class="sub">Frases que o próprio Google sugere quando alguém começa a digitar sobre óculos e ótica, e perguntas que ele mostra em “As pessoas também perguntam”. Consulta feita em <b>28/12/2026</b>, pelo Google em português do Brasil.</p>
 <div class="aviso"><b>O que esta página mostra e o que não mostra.</b> O Google só sugere frases que muita gente digita, então elas indicam interesse real. Mas a sugestão não informa <b>quantas</b> pessoas buscam: por isso não há números aqui. A quantidade virá do Search Console (buscas que já chegam ao seu site) e do Planejador de palavras-chave do Google Ads, quando estiverem ligados. O Google Trends não respondeu na consulta de hoje e ficou de fora.</div>
 </div>
+<div class="card" id="cardGsc"><h2 style="margin-top:0">Buscas reais que mostraram o seu site (Search Console)</h2>
+<div class="filtros"><label>Período <select id="perGsc"><option value="28">Últimos 28 dias</option><option value="90" selected>Últimos 3 meses</option><option value="480">Desde o início</option></select></label><span class="mini" id="infoGsc"></span></div>
+<div id="outGsc"><div class="carregando"><div class="spinner"></div>Buscando no Search Console…</div></div>
+<p class="mini">Aparições: quantas vezes o site apareceu na busca. Cliques: quantas pessoas entraram. Posição: o lugar médio do site na lista do Google (1 é o primeiro). O Google leva de 2 a 3 dias para mostrar os dados, e esconde buscas feitas por pouquíssimas pessoas, para proteger a privacidade.</p></div>
+<h2 style="margin:18px 0 6px">Sugestões do Google (retrato de 28/12/2026)</h2>
 <div id="temas"></div>
 <div class="card"><h2 style="margin-top:0">Perguntas que o Google mostra (“As pessoas também perguntam”)</h2>
 <p class="mini">Cada pergunta é uma ideia pronta de vídeo curto, post ou pergunta frequente no site. Responder com clareza e com o preço da ótica é o que faz a pessoa escolher você.</p>
@@ -55,6 +60,27 @@
     ${g.conc || g.nossa ? '<p class="mini">Verde: a sua ótica. Laranja: concorrentes que aparecem na sugestão.</p>' : ''}
     <p><b>O que isso indica:</b> ${esc(g.le)}</p>${g.cuidado ? `<div class="cuidado">${esc(g.cuidado)}</div>` : ''}
     ${g.ac.map(([onde, o]) => `<div class="acao"><b>${esc(onde)}</b>${esc(o)}</div>`).join('')}</div>`).join('');
+  const num = (v) => Number(v || 0).toLocaleString('pt-BR');
+  const dataISO = (d) => new Date(d.getTime() - 3 * 3600e3).toISOString().slice(0, 10);
+  const fDia = (x) => x.split('-').reverse().join('/');
+  async function gsc() {
+    const out = document.getElementById('outGsc'); const dias = Number(document.getElementById('perGsc').value);
+    out.innerHTML = '<div class="carregando"><div class="spinner"></div>Buscando no Search Console…</div>';
+    let d;
+    try {
+      const r = await fetch(`/api/conexoes?acao=gsc&desde=${dataISO(new Date(Date.now() - (dias - 1) * 86400000))}&ate=${dataISO(new Date())}`, { credentials: 'same-origin' });
+      if (r.status === 401) { out.innerHTML = '<div class="aviso">Entre no portal primeiro: <a href="/api/auth/login">Entrar com a Meta</a>.</div>'; return; }
+      d = await r.json(); if (!r.ok) throw new Error(d.erro || `Erro ${r.status}`);
+    } catch (e) { out.innerHTML = `<div class="aviso">${esc(e.message)} <a href="/conexoes.html">Abrir Conexões e cópias</a></div>`; return; }
+    const tot = d.dias.reduce((a, x) => ({ c: a.c + x.cliques, i: a.i + x.impressoes }), { c: 0, i: 0 });
+    document.getElementById('infoGsc').textContent = `${fDia(d.periodo.desde)} a ${fDia(d.periodo.ate)} · ${num(tot.i)} aparições · ${num(tot.c)} cliques`;
+    if (!d.consultas.length) { out.innerHTML = `<div class="aviso">O Search Console ainda não tem buscas com dados suficientes neste período (${num(tot.i)} aparições e ${num(tot.c)} cliques no total). Isso é normal em site recém-cadastrado: os dados aumentam com as semanas.</div>`; return; }
+    const linha = (x) => `<tr><td>${esc(x.consulta)}</td><td class="n">${num(x.impressoes)}</td><td class="n">${num(x.cliques)}</td><td class="n">${(x.posicao || 0).toFixed(1).replace('.', ',')}</td></tr>`;
+    const oport = d.consultas.filter((x) => x.impressoes >= 5 && x.posicao > 3 && x.posicao <= 20).sort((a, b) => b.impressoes - a.impressoes).slice(0, 10);
+    out.innerHTML = `${oport.length ? `<div class="acao"><b>Chances de melhorar</b>Estas buscas já mostram o site, mas abaixo do 3º lugar. Falar delas no site (título, texto, perguntas frequentes) pode subir a posição: ${oport.map((x) => esc(x.consulta)).join(' · ')}.</div>` : ''}
+      <div class="tabela" style="max-height:420px"><table><thead><tr><th>Busca feita no Google</th><th class="n">Aparições</th><th class="n">Cliques</th><th class="n">Posição média</th></tr></thead><tbody>${d.consultas.slice(0, 100).map(linha).join('')}</tbody></table></div>`;
+  }
+  document.getElementById('perGsc').onchange = gsc; gsc();
   document.getElementById('perguntas').innerHTML = PERG.map(([t, l]) => `<h3>${esc(t)}</h3><ul class="perg">${l.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('');
 })();
 </script>
