@@ -5,6 +5,10 @@
 <div class="card"><h1>Conexões e cópias de segurança</h1>
 <p class="sub">Cada linha é conferida na hora em que você abre esta página. “Funcionando” só aparece quando o dado chega de verdade.</p>
 <div id="lista"><div class="carregando"><div class="spinner"></div>Conferindo cada conexão agora…</div></div></div>
+<div class="card" id="cardSite" hidden><h2 style="margin-top:0">Chave do site da ótica</h2>
+<p>Liga ao portal as visitas, os cliques e os contatos que o site já registra. Só chegam números, sem nome nem telefone de clientes.</p>
+<p class="mini">Onde achar: entre no painel do site (www.oticaeficaz.com.br/admin), abra <b>Configurações &gt; Integrações</b> e copie a chave que começa com <code>oe_</code>.</p>
+<form id="fSite" class="linha"><input name="chave" placeholder="oe_..." autocomplete="off" required style="min-width:320px"><button class="btn peq">Salvar chave</button> <span class="mini" id="msgSite"></span></form></div>
 <div class="card" id="cardBackup" hidden><h2 style="margin-top:0">Cópia de segurança</h2>
 <p>O portal copia todos os dados (empresas, metas, usuários, conexão, histórico e seguidores) uma vez por dia, à meia-noite (horário de Recife), e guarda as últimas 30 cópias. Nada é apagado dos dados originais.</p>
 <p class="mini">As cópias ficam no mesmo armazenamento do portal. Para ter uma cópia fora dele, baixe o arquivo de vez em quando e guarde no computador ou no Drive. O arquivo leva a conexão com a Meta criptografada, mas trate-o como confidencial.</p>
@@ -24,7 +28,7 @@
     } catch (e) { lista.innerHTML = `<div class="erro">${esc(e.message)}</div>`; return; }
     const linhas = d.itens.map((i) => { const [t, c] = ESTADOS[i.estado] || [i.estado, '']; return `<tr><td><b>${esc(i.nome)}</b></td><td><span class="tag ${c}">${esc(t)}</span></td><td class="mini">${esc(i.detalhe)}${i.acao === 'conectar_meta' && d.admin && i.estado !== 'ok' ? ' <a href="/api/auth/login">Conectar de novo</a>' : ''}</td></tr>`; }).join('');
     lista.innerHTML = `<div class="tabela"><table><thead><tr><th>Fonte</th><th>Estado</th><th>Detalhe</th></tr></thead><tbody>${linhas}</tbody></table></div><p class="mini">Conferido em ${new Date(d.conferidoEm).toLocaleString('pt-BR', { timeZone: 'America/Recife' })}.</p>`;
-    document.getElementById('cardBackup').hidden = !d.admin;
+    document.getElementById('cardBackup').hidden = !d.admin; document.getElementById('cardSite').hidden = !d.admin;
   }
   document.getElementById('btnBackup').onclick = async (ev) => {
     const msg = document.getElementById('msgBackup'); ev.target.disabled = true; msg.textContent = 'Copiando…';
@@ -34,6 +38,14 @@
       msg.textContent = `Cópia feita: ${j.total} arquivo(s)${j.falhas ? `, ${j.falhas} com falha` : ''}.`; carregar();
     } catch (e) { msg.textContent = e.message; }
     ev.target.disabled = false;
+  };
+  document.getElementById('fSite').onsubmit = async (ev) => {
+    ev.preventDefault(); const msg = document.getElementById('msgSite'); msg.textContent = 'Conferindo a chave com o site…';
+    try {
+      const r = await fetch('/api/conexoes?acao=site_chave', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chave: ev.target.chave.value }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.erro || `Erro ${r.status}`);
+      msg.textContent = 'Chave salva e conferida.'; ev.target.reset(); carregar();
+    } catch (e) { msg.textContent = e.message; }
   };
   carregar();
 })();

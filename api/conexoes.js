@@ -1,7 +1,7 @@
 // Conexões e cópias de segurança: estado real de cada fonte, aviso de vencimento da Meta e backup dos dados.
 import { verify, parseCookies } from '../lib/security.js';
 import { obterAcesso } from '../lib/data.js';
-import { estadoConexoes, resumoMeta } from '../lib/conexoes.js';
+import { estadoConexoes, resumoMeta, buscarResumoSite, salvarChaveSite } from '../lib/conexoes.js';
 import { fazerBackup, montarCopia } from '../lib/backup.js';
 
 function send(res, status, data, headers = {}) {
@@ -10,6 +10,13 @@ function send(res, status, data, headers = {}) {
   res.setHeader('Cache-Control', 'no-store');
   for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
   res.end(JSON.stringify(data));
+}
+
+async function corpo(req) {
+  if (req.body && typeof req.body === 'object') return req.body;
+  if (typeof req.body === 'string') { try { return JSON.parse(req.body); } catch { return {}; } }
+  let t = ''; for await (const ch of req) t += ch;
+  try { return JSON.parse(t || '{}'); } catch { return {}; }
 }
 
 async function papel(req) {
@@ -34,8 +41,13 @@ export default async function handler(req, res) {
     const admin = p === 'proprietario' || p === 'admin';
     if (acao === 'estado') return send(res, 200, { ...(await estadoConexoes()), admin });
     if (acao === 'meta') return send(res, 200, { meta: await resumoMeta(), admin });
+    if (acao === 'site_resumo') {
+      const dia = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+      return send(res, 200, await buscarResumoSite({ desde: dia.test(q.desde || '') ? q.desde : undefined, ate: dia.test(q.ate || '') ? q.ate : undefined }));
+    }
     if (!admin) return send(res, 403, { erro: 'Apenas administradores podem realizar esta ação.' });
     if (acao === 'backup' && req.method === 'POST') return send(res, 200, await fazerBackup());
+    if (acao === 'site_chave' && req.method === 'POST') return send(res, 200, await salvarChaveSite((await corpo(req)).chave));
     if (acao === 'baixar') {
       const dia = new Date().toISOString().slice(0, 10);
       return send(res, 200, await montarCopia(), { 'Content-Disposition': `attachment; filename="eficaz-ads-backup-${dia}.json"` });

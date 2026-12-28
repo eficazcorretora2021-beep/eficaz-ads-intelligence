@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site: visitas e contatos · Eficaz Ads Intelligence</title><link rel="stylesheet" href="/styles.css">
+<style>.sx{max-width:1100px;margin:auto}.sx .card{margin-bottom:14px}.sx .grade{margin:10px 0}.sx td.n,.sx th.n{text-align:right}.barra{height:8px;background:#0f62fe;border-radius:4px;min-width:2px}</style></head>
+<body><main class="sx">
+<p><a href="/#/painel">← Voltar ao portal</a></p>
+<div class="card"><h1>Site: visitas e contatos</h1>
+<p class="sub">Números que o próprio site da ótica registra (www.oticaeficaz.com.br). Não depende de cookies nem do Google Analytics. Só chegam números, sem nome nem telefone de clientes.</p>
+<div class="filtros"><label>Período <select id="per"><option value="7">Últimos 7 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select></label><span class="mini" id="info"></span></div>
+<div id="out"><div class="carregando"><div class="spinner"></div>Buscando os números do site…</div></div></div>
+<div class="card"><h2 style="margin-top:0">Como ler</h2><ul class="mini">
+<li><b>Visitantes</b> são pessoas diferentes no dia. A mesma pessoa em dois dias conta duas vezes.</li>
+<li><b>Origem</b> vem da etiqueta UTM do link (por exemplo, <code>utm_source=facebook</code>) ou do site de onde a pessoa veio. Sem nenhum dos dois, aparece “(direto)”.</li>
+<li>Para saber qual <b>campanha da Meta</b> trouxe a visita, o link do anúncio precisa ter <code>utm_campaign</code>. Sem isso, as visitas da Meta aparecem só como facebook ou instagram.</li>
+<li><b>Cliques no WhatsApp</b> são atribuídos à origem da primeira visita da pessoa naquele dia.</li>
+<li><b>Quem clica no anúncio e vai direto para o WhatsApp não passa pelo site</b> e não aparece aqui. Essas conversas estão no painel da Meta.</li>
+<li><b>Vendas</b> são os contatos marcados como “convertido” no painel do site. Se ninguém marcar, aparece zero, o que não quer dizer que não houve venda.</li></ul></div>
+</main>
+<script>
+(function () {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = (v) => Number(v || 0).toLocaleString('pt-BR');
+  const out = document.getElementById('out');
+  const TIPOS = { whatsapp: 'Cliques no WhatsApp', maps: 'Cliques no mapa', instagram: 'Cliques no Instagram', cta: 'Cliques em botões', telefone: 'Cliques no telefone' };
+  const dataISO = (d) => new Date(d.getTime() - 3 * 3600e3).toISOString().slice(0, 10);
+  const fDia = (s) => s.split('-').reverse().join('/');
+  async function carregar() {
+    const dias = Number(document.getElementById('per').value);
+    const ate = dataISO(new Date()); const desde = dataISO(new Date(Date.now() - (dias - 1) * 86400000));
+    out.innerHTML = '<div class="carregando"><div class="spinner"></div>Buscando os números do site…</div>';
+    let d;
+    try {
+      const r = await fetch(`/api/conexoes?acao=site_resumo&desde=${desde}&ate=${ate}`, { credentials: 'same-origin' });
+      if (r.status === 401) { out.innerHTML = '<div class="aviso">Entre no portal primeiro: <a href="/api/auth/login">Entrar com a Meta</a>.</div>'; return; }
+      d = await r.json(); if (!r.ok) throw new Error(d.erro || `Erro ${r.status}`);
+    } catch (e) { out.innerHTML = `<div class="aviso">${esc(e.message)} <a href="/conexoes.html">Abrir Conexões e cópias</a></div>`; return; }
+    const soma = (arr, k, f = () => true) => (arr || []).filter(f).reduce((s, x) => s + (Number(x[k]) || 0), 0);
+    const visitantes = soma(d.visitasDia, 'visitantes'); const visitas = soma(d.visitasDia, 'visitas');
+    const wa = soma(d.eventosDia, 'total', (x) => x.tipo === 'whatsapp');
+    const contatos = soma(d.leads, 'total'); const vendas = soma(d.leads, 'total', (x) => x.status === 'convertido');
+    document.getElementById('info').textContent = `${fDia(d.periodo.desde)} a ${fDia(d.periodo.ate)} · primeiro registro do site: ${d.primeiroRegistro?.visitas ? fDia(d.primeiroRegistro.visitas.slice(0, 10)) : 'nenhum'}`;
+    const kpi = (rot, val, nota = '') => `<div class="kpi"><div class="rot">${esc(rot)}</div><div class="val">${num(val)}</div><div class="mini">${nota}</div></div>`;
+    // Por origem/campanha: visitantes + cliques + contatos + vendas
+    const chave = (o, c) => `${o || '(direto)'}|${c || ''}`;
+    const linhas = {};
+    const L = (o, c) => (linhas[chave(o, c)] = linhas[chave(o, c)] || { origem: o || '(direto)', campanha: c || '', visitantes: 0, wa: 0, outros: 0, contatos: 0, vendas: 0 });
+    for (const x of d.porOrigem || []) L(x.origem, x.campanha).visitantes += x.visitantes;
+    for (const x of d.eventosOrigem || []) { const l = L(x.origem, x.campanha); if (x.tipo === 'whatsapp') l.wa += x.total; else l.outros += x.total; }
+    for (const x of d.leads || []) { const l = L(x.origem === '(sem origem)' ? '(direto)' : x.origem, x.campanha); l.contatos += x.total; if (x.status === 'convertido') l.vendas += x.total; }
+    const ord = Object.values(linhas).sort((a, b) => b.visitantes - a.visitantes || b.wa - a.wa);
+    const tabOrigem = ord.length ? `<div class="tabela"><table><thead><tr><th>Origem</th><th>Campanha (UTM)</th><th class="n">Visitantes</th><th class="n">Cliques no WhatsApp</th><th class="n">Outros cliques</th><th class="n">Contatos pelo formulário</th><th class="n">Vendas marcadas</th></tr></thead><tbody>${ord.map((l) => `<tr><td>${esc(l.origem)}</td><td>${l.campanha ? esc(l.campanha) : '<span class="mini">sem etiqueta</span>'}</td><td class="n">${num(l.visitantes)}</td><td class="n">${num(l.wa)}</td><td class="n">${num(l.outros)}</td><td class="n">${num(l.contatos)}</td><td class="n">${num(l.vendas)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="aviso">Nenhuma visita registrada no período.</div>';
+    const porDia = {};
+    for (const x of d.visitasDia || []) (porDia[x.dia] = porDia[x.dia] || { v: 0, wa: 0 }).v = x.visitantes;
+    for (const x of d.eventosDia || []) if (x.tipo === 'whatsapp') (porDia[x.dia] = porDia[x.dia] || { v: 0, wa: 0 }).wa += x.total;
+    const diasOrd = Object.keys(porDia).sort().reverse(); const maxV = Math.max(1, ...Object.values(porDia).map((x) => x.v));
+    const tabDia = diasOrd.length ? `<div class="tabela" style="max-height:360px"><table><thead><tr><th>Dia</th><th class="n">Visitantes</th><th></th><th class="n">Cliques no WhatsApp</th></tr></thead><tbody>${diasOrd.map((k) => `<tr><td>${fDia(k)}</td><td class="n">${num(porDia[k].v)}</td><td style="width:40%"><div class="barra" style="width:${Math.round((porDia[k].v / maxV) * 100)}%"></div></td><td class="n">${num(porDia[k].wa)}</td></tr>`).join('')}</tbody></table></div>` : '';
+    const tiposTot = {}; for (const x of d.eventosDia || []) tiposTot[x.tipo] = (tiposTot[x.tipo] || 0) + x.total;
+    const aparelhos = (d.aparelhos || []).map((a) => `${esc({ mobile: 'Celular', desktop: 'Computador', tablet: 'Tablet' }[a.aparelho] || a.aparelho)}: ${num(a.visitantes)}`).join(' · ');
+    const semUtm = ord.filter((l) => /facebook|instagram/i.test(l.origem) && !l.campanha).reduce((s, l) => s + l.visitantes, 0);
+    out.innerHTML = `<div class="grade">${kpi('Visitantes', visitantes, `${num(visitas)} páginas vistas`)}${kpi('Cliques no WhatsApp', wa, visitantes ? `${(wa / visitantes * 100).toFixed(1).replace('.', ',')}% dos visitantes` : '')}${kpi('Contatos pelo formulário', contatos)}${kpi('Vendas marcadas no site', vendas, 'status “convertido”')}</div>
+      ${semUtm ? `<div class="aviso">${num(semUtm)} visitante(s) vieram do Facebook ou Instagram sem etiqueta de campanha. Coloque <code>utm_campaign</code> nos links dos anúncios para saber qual campanha trouxe cada um.</div>` : ''}
+      <h2>De onde vieram</h2>${tabOrigem}
+      <p class="mini">Outros cliques: ${Object.entries(tiposTot).filter(([k]) => k !== 'whatsapp').map(([k, v]) => `${esc(TIPOS[k] || k)} ${num(v)}`).join(' · ') || 'nenhum'}. Aparelhos: ${aparelhos || 'sem dados'}.</p>
+      <h2>Por dia</h2>${tabDia || '<p class="mini">Sem visitas no período.</p>'}
+      <p class="rodape">Fonte: medição própria do site da Óptica Eficaz, horário de Recife. Gerado em ${esc(d.geradoEm)}.</p>`;
+  }
+  document.getElementById('per').onchange = carregar;
+  carregar();
+})();
+</script>
+</body></html>
