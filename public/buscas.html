@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>O que as pessoas procuram · Eficaz Ads Intelligence</title><link rel="stylesheet" href="/styles.css">
+<style>.bx{max-width:1100px;margin:auto}.bx .card{margin-bottom:14px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{background:#eef3ff;color:#1d3d8f;border-radius:14px;padding:3px 10px;font-size:13px}.chip.conc{background:#fff4e0;color:#8a5200}.chip.nossa{background:#e3f6ea;color:#17663a}.acao{background:#f6f8fb;border-left:3px solid #0f62fe;padding:8px 12px;margin:8px 0;border-radius:4px}.acao b{display:block;margin-bottom:2px}.perg li{margin:3px 0}.cuidado{background:#fde7e7;border-left:3px solid #c62828;padding:8px 12px;border-radius:4px;margin:8px 0}</style></head>
+<body><main class="bx">
+<p><a href="/#/painel">← Voltar ao portal</a></p>
+<div class="card"><h1>O que as pessoas procuram no Google</h1>
+<p class="sub">Frases que o próprio Google sugere quando alguém começa a digitar sobre óculos e ótica, e perguntas que ele mostra em “As pessoas também perguntam”. Consulta feita em <b>28/12/2026</b>, pelo Google em português do Brasil.</p>
+<div class="aviso"><b>O que esta página mostra e o que não mostra.</b> O Google só sugere frases que muita gente digita, então elas indicam interesse real. Mas a sugestão não informa <b>quantas</b> pessoas buscam: por isso não há números aqui. A quantidade virá do Search Console (buscas que já chegam ao seu site) e do Planejador de palavras-chave do Google Ads, quando estiverem ligados. O Google Trends não respondeu na consulta de hoje e ficou de fora.</div>
+</div>
+<div id="temas"></div>
+<div class="card"><h2 style="margin-top:0">Perguntas que o Google mostra (“As pessoas também perguntam”)</h2>
+<p class="mini">Cada pergunta é uma ideia pronta de vídeo curto, post ou pergunta frequente no site. Responder com clareza e com o preço da ótica é o que faz a pessoa escolher você.</p>
+<div id="perguntas"></div></div>
+<div class="card"><h2 style="margin-top:0">Próximos passos para ter os números</h2><ol>
+<li><b>Search Console (grátis):</b> mostra as buscas exatas que fizeram seu site aparecer no Google, com quantas vezes apareceu e quantos clicaram. O passo que depende de você está na página <a href="/conexoes.html">Conexões e cópias</a>.</li>
+<li><b>Planejador de palavras-chave (Google Ads):</b> mostra uma faixa de buscas por mês, por exemplo “100 a 1 mil”, para Recife. Precisa de conta no Google Ads. Não é preciso gastar para abrir a conta, mas a liberação do acesso pelo portal depende de aprovação do Google.</li></ol></div>
+<p class="rodape">Fonte: sugestões de pesquisa do Google (autocompletar) e quadro “As pessoas também perguntam”, consultados em 28/12/2026. As sugestões mudam com o tempo e variam por pessoa e lugar.</p>
+</main>
+<script>
+(function () {
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const TEMAS = [
+    { t: 'Quem procura ótica no bairro', s: ['otica ipsep', 'otica economica ipsep', 'ótica eficaz ipsep', 'pupilentes otica ipsep', 'gs otica ipsep', 'ótica perto de mim', 'ótica perto de mim abertos agora', 'otica perto de mim bem avaliados', 'otica perto de mim barata', 'otica imbiribeira', 'otica em afogados recife'],
+      conc: ['otica economica ipsep', 'pupilentes otica ipsep', 'gs otica ipsep'], nossa: ['ótica eficaz ipsep'],
+      le: 'A ótica já aparece nas sugestões do Ipsep, ao lado da Econômica, da Pupilentes e da GS Ótica (esta última ainda não estava na lista de concorrentes). Muita gente busca “perto de mim”, “aberta agora” e “bem avaliada”, e quem responde a isso é o Perfil da Empresa no Google, não o site.',
+      ac: [['Google (Perfil da Empresa)', 'Mantenha horário sempre certo (inclusive feriados), fotos novas da fachada e da loja, e peça avaliação a cada cliente satisfeito. A nota 4,9 é o seu melhor argumento contra os concorrentes do bairro.'], ['Site', 'Use na página inicial e no título as palavras “Ótica no Ipsep, Recife” e o ponto de referência (em frente à clínica Cerpe).'], ['Anúncios', 'No público da Meta, use um raio pequeno em volta da loja (Ipsep, Imbiribeira, Boa Viagem, Afogados).']] },
+    { t: 'Preço e quanto custa', s: ['quanto custa um óculos de grau', 'quanto custa um óculos de grau em média', 'quanto custa um óculos de grau completo', 'quanto custa um óculos de grau multifocal', 'óculos de grau barato em recife', 'otica mais barata em recife', 'óticas baratas em recife', 'oculos de grau barato e bom', 'ótica popular recife'],
+      le: 'Quem busca preço quer um número antes de sair de casa. As buscas pedem “completo” e “em média”, ou seja, armação e lente juntas.',
+      ac: [['Site e Instagram', 'Mostre o preço do combo completo logo de cara: visão simples com antirreflexo e armação por R$ 299,97, em 3x de R$ 99,99 sem juros. Diga o que está incluso.'], ['Anúncios', 'Teste um anúncio com o preço no título. Para quem busca “barato”, o preço visível costuma filtrar curiosos e atrair quem está pronto para comprar.']] },
+    { t: 'Multifocal', s: ['lente multifocal preço', 'oculos multifocal preço', 'óculos multifocal preço óticas diniz', 'óculos multifocal preço óticas carol', 'quanto custa uma lente multifocal', 'lente multifocal o que é', 'lente multifocal para que serve', 'lente multifocal com maior campo de visão', 'lente multifocal que escurece no sol preço', 'lente multifocal preço varilux'],
+      conc: ['óculos multifocal preço óticas diniz', 'óculos multifocal preço óticas carol'],
+      le: 'As pessoas comparam o preço do multifocal com o das redes grandes (Diniz e Carol aparecem nas sugestões) e muitas ainda não sabem o que é a lente. É público mais velho e de compra maior.',
+      ac: [['Instagram', 'Vídeo curto explicando “o que é lente multifocal” em 30 segundos e terminando com o preço do combo: R$ 399,90 (incolor) ou R$ 459,98 (fotossensível), com armação.'], ['Site', 'Uma seção só de multifocal, com a pergunta “quanto custa” respondida com o preço da ótica.']] },
+    { t: 'Lente que escurece e antirreflexo', s: ['lente fotossensível', 'lente fotossensível vale a pena', 'lente fotossensível preço', 'lente fotossensível com antirreflexo e filtro azul', 'lente antirreflexo e filtro azul é a mesma coisa', 'lente antirreflexo com filtro azul vale a pena', 'lente antirreflexo para dirigir a noite', 'óculos de grau que escurece no sol'],
+      le: 'Muita dúvida de “vale a pena?” e “é a mesma coisa?”. Quem pergunta isso ainda está decidindo e confia em quem explica.',
+      ac: [['Instagram', 'Série de vídeos curtos de dúvida: “antirreflexo e filtro azul são a mesma coisa?”, “lente que escurece vale a pena?”. Sempre fechando com o combo fotossensível de R$ 398,99.'], ['Site', 'Perguntas frequentes com essas dúvidas, em linguagem simples.']] },
+    { t: 'Pagamento parcelado', s: ['óculos parcelado no boleto', 'oculos parcelado na conta de luz', 'oculos parcelado no pix', 'oculos parcelado no carne', 'óculos de grau parcelado no boleto', 'oculos na conta de energia'],
+      le: 'Existe busca por óculos “na conta de luz”, que é uma forma de pagamento que a ótica oferece. Boleto e carnê também aparecem: é gente sem cartão ou sem limite.',
+      ac: [['Anúncios e Instagram', 'O anúncio da conta de energia responde a uma busca real. Deixe claro que há juros nessa forma e mostre o valor da parcela, para não frustrar quem chega.'], ['Site', 'Uma linha visível: “Parcele no cartão em 3x sem juros ou na conta de energia”.']] },
+    { t: 'Exame de vista', s: ['exame de vista recife', 'exame de vista recife preço', 'exame de vista gratuito recife', 'onde fazer exame de vista gratuito em recife', 'exame de vista popular recife', 'exame de vista barato em recife', 'oculista recife', 'oculista popular recife'],
+      le: 'Muita gente procura exame de vista barato ou de graça antes de comprar o óculos. É o primeiro passo da compra.',
+      cuidado: 'Cuidado: não anuncie “exame grátis na compra do óculos”. Isso pode ser visto como venda casada, e o Procon já autuou ótica por isso em 2026. O texto “Facilitamos o exame de vista”, que você escolheu para o site, é o caminho mais seguro até um advogado ou o Procon-PE orientar.',
+      ac: [['Site e Instagram', 'Explique como funciona o exame no gabinete perto da loja e quanto custa, sem amarrar à compra.']] },
+    { t: 'Estilo e armação', s: ['óculos de grau feminino', 'óculos de grau feminino tendência 2026', 'óculos de grau masculino', 'armação de óculos de grau feminino mais vendidos', 'armação de óculos de grau masculino mais vendidos', 'óculos de grau feminino moderno', 'oculos de sol recife', 'oculos de sol barato em recife'],
+      le: 'Buscas de moda são as mais comuns, mas são de quem ainda está olhando. Servem para crescer no Instagram, menos para vender hoje.',
+      ac: [['Instagram', 'Posts e vídeos com “armações mais vendidas da semana” e “tendência 2026”, provando no rosto de clientes (com autorização).']] },
+  ];
+  const PERG = [
+    ['Preço', ['Qual o valor médio de um óculos multifocal?', 'Qual a lente multifocal mais barata e boa?', 'Qual é o valor médio de um óculos de grau?', 'Quanto custa um par de lentes fotossensíveis?', 'Onde encontrar óculos de grau mais baratos?', 'Como conseguir óculos mais baratos?']],
+    ['Dúvidas de lente', ['Quais são as desvantagens das lentes fotocromáticas?', 'Qual a melhor lente fotossensível?', 'Quanto tempo dura uma lente fotocromática?', 'Qual a armação ideal para lentes multifocais?']],
+    ['Exame de vista', ['Quanto custa um exame de vista no Recife?', 'Tem como fazer exame de vista de graça?', 'Onde posso fazer exame de vista no Recife?']],
+    ['Pagamento', ['Como funciona o parcelado na conta de luz?', 'Qual ótica dá desconto pela idade?']],
+  ];
+  document.getElementById('temas').innerHTML = TEMAS.map((g) => `<div class="card"><h2 style="margin-top:0">${esc(g.t)}</h2>
+    <div class="chips">${g.s.map((x) => `<span class="chip${(g.conc || []).includes(x) ? ' conc' : ''}${(g.nossa || []).includes(x) ? ' nossa' : ''}">${esc(x)}</span>`).join('')}</div>
+    ${g.conc || g.nossa ? '<p class="mini">Verde: a sua ótica. Laranja: concorrentes que aparecem na sugestão.</p>' : ''}
+    <p><b>O que isso indica:</b> ${esc(g.le)}</p>${g.cuidado ? `<div class="cuidado">${esc(g.cuidado)}</div>` : ''}
+    ${g.ac.map(([onde, o]) => `<div class="acao"><b>${esc(onde)}</b>${esc(o)}</div>`).join('')}</div>`).join('');
+  document.getElementById('perguntas').innerHTML = PERG.map(([t, l]) => `<h3>${esc(t)}</h3><ul class="perg">${l.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`).join('');
+})();
+</script>
+</body></html>

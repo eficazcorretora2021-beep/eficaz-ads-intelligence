@@ -4,6 +4,7 @@
 <p><a href="/#/painel">← Voltar ao portal</a></p>
 <div class="card"><h1>Conexões e cópias de segurança</h1>
 <p class="sub">Cada linha é conferida na hora em que você abre esta página. “Funcionando” só aparece quando o dado chega de verdade.</p>
+<p class="mini">“Não conectado” não é defeito: é uma fonte que ainda não foi ligada. Cada uma depende de um acesso na sua conta (Meta ou Google), e nenhuma conta sua pode ser ligada sem você entrar e autorizar. Por isso cada linha diz qual é o próximo passo.</p>
 <div id="lista"><div class="carregando"><div class="spinner"></div>Conferindo cada conexão agora…</div></div></div>
 <div class="card" id="cardSite" hidden><h2 style="margin-top:0">Chave do site da ótica</h2>
 <p>Liga ao portal as visitas, os cliques e os contatos que o site já registra. Só chegam números, sem nome nem telefone de clientes.</p>
@@ -26,7 +27,7 @@
       if (r.status === 401) { lista.innerHTML = '<div class="aviso">Entre no portal primeiro: <a href="/api/auth/login">Entrar com a Meta</a>.</div>'; return; }
       d = await r.json(); if (!r.ok) throw new Error(d.erro || `Erro ${r.status}`);
     } catch (e) { lista.innerHTML = `<div class="erro">${esc(e.message)}</div>`; return; }
-    const linhas = d.itens.map((i) => { const [t, c] = ESTADOS[i.estado] || [i.estado, '']; return `<tr><td><b>${esc(i.nome)}</b></td><td><span class="tag ${c}">${esc(t)}</span></td><td class="mini">${esc(i.detalhe)}${i.acao === 'conectar_meta' && d.admin && i.estado !== 'ok' ? ' <a href="/api/auth/login">Conectar de novo</a>' : ''}</td></tr>`; }).join('');
+    const linhas = d.itens.map((i) => { const [t, c] = ESTADOS[i.estado] || [i.estado, '']; return `<tr><td><b>${esc(i.nome)}</b></td><td><span class="tag ${c}">${esc(t)}</span></td><td class="mini">${esc(i.detalhe)}${i.passo && i.estado !== 'ok' ? `<div style="margin-top:4px"><b>${i.quem === 'voce' ? 'Próximo passo, depende de você:' : 'Próximo passo, falta construir:'}</b> ${esc(i.passo)}</div>` : ''}${i.acao === 'conectar_meta' && d.admin && i.estado !== 'ok' ? ' <a href="/api/auth/login">Conectar de novo</a>' : ''}</td></tr>`; }).join('');
     lista.innerHTML = `<div class="tabela"><table><thead><tr><th>Fonte</th><th>Estado</th><th>Detalhe</th></tr></thead><tbody>${linhas}</tbody></table></div><p class="mini">Conferido em ${new Date(d.conferidoEm).toLocaleString('pt-BR', { timeZone: 'America/Recife' })}.</p>`;
     document.getElementById('cardBackup').hidden = !d.admin; document.getElementById('cardSite').hidden = !d.admin;
   }
